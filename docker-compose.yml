@@ -1,0 +1,18 @@
+services:
+  gmail-sentinel:
+    build: .
+    container_name: gmail-sentinel
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SENTINEL_DB_PATH: /data/gmail_sentinel.db
+      SENTINEL_REPORTS_DIR: /data/reports
+    volumes:
+      # Persist SQLite database and generated digest reports on your host
+      - ./data:/data
+      # Mount OAuth files read/write only if you enable live mode
+      - ./credentials.json:/app/credentials.json:ro
+      - ./token.json:/app/token.json
+    # Default command runs demo mode. Switch to "live" after creating credentials.json & token.json:
+    command: ["python", "main.py", "--mode", "live"]
