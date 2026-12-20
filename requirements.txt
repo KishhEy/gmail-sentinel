@@ -1,0 +1,13 @@
+# Core live Gmail API integration
+google-api-python-client>=2.150.0
+google-auth-httplib2>=0.2.0
+google-auth-oauthlib>=1.2.1
+
+# Optional environment variable loader
+python-dotenv>=1.0.1
+
+# Optional AI enrichment (install only if using AI_PROVIDER=gemini)
+# google-genai>=1.0.0
+
+# Optional test runner (built-in unittest works with zero extra installs)
+pytest>=8.3.0
