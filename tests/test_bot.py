@@ -8,6 +8,7 @@ from pathlib import Path
 
 from sentinel.classifier import classify_email
 from sentinel.config import Config
+from sentinel.dashboard import _single_point_summary, load_dashboard_data
 from sentinel.demo_data import load_demo_emails
 from sentinel.models import AttachmentInfo, EmailMessage
 from sentinel.pipeline import run_pipeline
@@ -100,6 +101,17 @@ class TestGmailSentinel(unittest.TestCase):
                 self.assertEqual(stats["total_processed"], 9)
                 self.assertEqual(stats["high_risk_flagged"], 2)
                 self.assertEqual(stats["job_applications_tracked"], 2)
+
+            dash = load_dashboard_data(cfg.db_path)
+            self.assertTrue(dash["db_exists"])
+            self.assertEqual(dash["stats"]["total_processed"], 9)
+            self.assertEqual(dash["stats"]["high_risk_flagged"], 2)
+            self.assertEqual(len(dash["emails"]), 9)
+            self.assertTrue(all(e["one_liner"] for e in dash["emails"]))
+            self.assertEqual(
+                _single_point_summary("First key takeaway here. Second extra sentence ignored."),
+                "First key takeaway here.",
+            )
 
 
 if __name__ == "__main__":
